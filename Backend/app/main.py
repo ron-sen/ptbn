@@ -6,8 +6,16 @@ from fastapi.responses import JSONResponse
 from app.config import settings
 from app.routes import  user  , portfolio_routes , task_routes , market_routes
 from app.services.exception import AppError
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title=settings.PROJECT_NAME)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.FRONTEND_URL],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(user.router)
 app.include_router(portfolio_routes.router)
 app.include_router(task_routes.router)

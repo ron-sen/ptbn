@@ -1,0 +1,11 @@
+.git
+.env
+frontend
+frontendptbn
+frontend_reflex
+assets
+**/__pycache__
+**/*.sql
+Backend/celerybeat-schedule
+Backend/scripts/charts
+Backend/scripts/results

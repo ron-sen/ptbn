@@ -6,7 +6,7 @@ class Settings:
 
     PROJECT_NAME : str = "PTBN"
 
-    SECRET_KEY : str = os.getenv("SECRET_KEY" , "temporary_low_security_key")
+    SECRET_KEY : str = os.environ["SECRET_KEY"]
     ALGORITHM : str = os.getenv("ALGORITHM" , "HS256")
 
     COOKIE_SECURE: bool = os.getenv("COOKIE_SECURE", "false").lower() == "true"
