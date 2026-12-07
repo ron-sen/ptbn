@@ -20,7 +20,7 @@ from app.models.indicator import IndicatorValues, IndicatorSignal , SuitabilityS
 # access to the values within the .ini file in use.
 config = context.config
 
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%" , "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
@@ -29,7 +29,7 @@ if config.config_file_name is not None:
 
     # add your model's MetaData object here
     # for 'autogenerate' support
-    # from myapp import mymodel
+    # from myapp import mymodel     
     # target_metadata = mymodel.Base.metadata
 
 target_metadata =  Base.metadata 
@@ -58,13 +58,14 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
+        include_object=include_object
     )
 
     with context.begin_transaction():
         context.run_migrations()
 
 def do_run_migrations(connection) -> None :
-    context.configure(connection=connection , target_metadata=target_metadata)
+    context.configure(connection=connection , target_metadata=target_metadata , include_object=include_object)
 
     with context.begin_transaction():
         context.run_migrations()
@@ -95,3 +96,8 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
+
+def include_object(obj , name , type_ , reflected , compare_to):
+    if type == "index" and name and name.endswith("_candle_time_idx"):
+        return False 
+    return True 
